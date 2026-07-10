@@ -35,6 +35,13 @@ Mientras falte una foto la app muestra un placeholder — nada se rompe.
   (los `TODO` están marcados)
 - `loveMessage` — el mensaje de amor de la galería
 - `song.link`, `song.title`, `song.image` — la canción dedicada
+- `town.places` — los lugares del pueblito interactivo (nombre, foto y
+  texto de cada recuerdo; podés agregar o quitar lugares)
+
+La **apariencia de los personajes del pueblo** (ella, vos y su familia)
+se edita en [`src/characters.js`](src/characters.js): piel, color y
+estilo de pelo, ropa, calzado, altura, complexión y accesorios
+(moño, lentes, barba, gorra) de cada uno.
 
 ## 3. Desplegar y generar el QR
 

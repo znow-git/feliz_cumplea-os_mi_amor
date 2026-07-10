@@ -25,7 +25,8 @@ export default function SongGift({ onClose }) {
         transition={{ type: 'spring', stiffness: 200, damping: 16 }}
       >
         <h3 className="font-title text-[11px] text-lavender-deep text-center">
-          Una canción para ti 🎵
+          {/* Una canción para ti 🎵 */}
+          Así suena lo que siento por ti
         </h3>
 
         {/* Portada girando suave, como un disco */}

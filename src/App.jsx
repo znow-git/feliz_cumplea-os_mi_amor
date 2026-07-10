@@ -5,10 +5,11 @@ import PasscodeScreen from './components/screens/PasscodeScreen.jsx'
 import CakeScreen from './components/screens/CakeScreen.jsx'
 import GiftsScreen from './components/screens/GiftsScreen.jsx'
 import FinalScreen from './components/screens/FinalScreen.jsx'
+import TownScreen from './components/screens/TownScreen.jsx'
 import WalkTransition from './components/ui/WalkTransition.jsx'
 
 // Orden de las pantallas de la experiencia
-const SCREENS = ['welcome', 'passcode', 'cake', 'gifts', 'final']
+const SCREENS = ['welcome', 'passcode', 'cake', 'gifts', 'final', 'town']
 const STORAGE_KEY = 'cumple-progreso-v1'
 
 // Carga el progreso guardado (para no perder el avance si se recarga)
@@ -39,6 +40,13 @@ export default function App() {
     setWalking(true)
     // A mitad de la caminata (pantalla cubierta) se cambia la escena
     setTimeout(() => setProgress((p) => ({ ...p, screen })), 700)
+    setTimeout(() => setWalking(false), 1500)
+  }, [])
+
+  // Reinicia toda la experiencia desde la bienvenida (con transición)
+  const restart = useCallback(() => {
+    setWalking(true)
+    setTimeout(() => setProgress({ screen: 'welcome', openedGifts: [] }), 700)
     setTimeout(() => setWalking(false), 1500)
   }, [])
 
@@ -77,7 +85,10 @@ export default function App() {
             onDone={() => goTo('final')}
           />
         )}
-        {screen === 'final' && <FinalScreen key="final" />}
+        {screen === 'final' && (
+          <FinalScreen key="final" onMap={() => goTo('town')} />
+        )}
+        {screen === 'town' && <TownScreen key="town" onRestart={restart} />}
       </AnimatePresence>
 
       {/* Cortina + personaje caminando entre pantallas */}

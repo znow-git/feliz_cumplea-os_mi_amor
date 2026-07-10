@@ -138,6 +138,80 @@ body {
 .animate-soft-pulse { animation: soft-pulse 1.6s ease-in-out infinite; }
 .animate-sparkle  { animation: sparkle-pop 0.5s ease-out both; }
 
+/* ============ Texturas del pueblito ============ */
+
+/* Pasto con motitas (dos capas de puntos desfasados) */
+.grass-bg {
+  background-color: #9ed9ae;
+  background-image:
+    radial-gradient(circle, #8fcf9f 14%, transparent 15%),
+    radial-gradient(circle, #b3e6c0 11%, transparent 12%);
+  background-size: 46px 46px;
+  background-position: 0 0, 23px 23px;
+}
+
+/* Adoquín / pavimento de piedritas */
+.cobble {
+  background-color: #cfc7ba;
+  background-image:
+    radial-gradient(circle, #bab0a0 22%, transparent 23%),
+    radial-gradient(circle, #ded6c9 18%, transparent 19%);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Sprites de 2 frames: se apilan .sprite-a y .sprite-b y
+   parpadean alternados (sin re-renders de React) */
+@keyframes sprite-swap {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.sprite-a { animation: sprite-swap 0.36s steps(1, end) infinite; }
+.sprite-b { animation: sprite-swap 0.36s steps(1, end) infinite; animation-delay: -0.18s; }
+
+/* ============ Animaciones del pueblo ============ */
+
+/* Humo de chimenea / vapor de café */
+@keyframes puff {
+  0%   { transform: translateY(0) scale(0.5); opacity: 0.75; }
+  100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+}
+.animate-puff { animation: puff 2.6s ease-out infinite; }
+
+/* Aspas del molino */
+@keyframes spin-blades { to { transform: rotate(360deg); } }
+
+/* Letrero colgante balanceándose */
+@keyframes swing {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(5deg); }
+}
+.animate-swing { animation: swing 2.8s ease-in-out infinite; transform-origin: top center; }
+
+/* Lucecitas colgantes parpadeando */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+.animate-twinkle { animation: twinkle 1.8s ease-in-out infinite; }
+
+/* Ondas del estanque */
+@keyframes ripple {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%      { transform: scale(1.25); opacity: 0.1; }
+}
+.animate-ripple { animation: ripple 3.2s ease-in-out infinite; }
+
+/* Árboles meciéndose con el viento */
+@keyframes tree-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+.animate-tree-sway { animation: tree-sway 4.5s ease-in-out infinite; transform-origin: 50% 96%; }
+
+/* Brillos del agua del río (desplaza el guionado del trazo) */
+@keyframes flow { to { stroke-dashoffset: -72; } }
+
 /* Cursor de máquina de escribir */
 @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .typewriter-cursor { animation: blink 0.8s step-end infinite; }

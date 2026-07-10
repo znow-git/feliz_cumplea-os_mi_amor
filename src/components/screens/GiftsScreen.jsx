@@ -13,9 +13,9 @@ import SongGift from '../gifts/SongGift.jsx'
  */
 
 const GIFTS = [
-  { id: 'letter', label: 'La carta', box: '🎀', color: 'var(--color-rose)' },
-  { id: 'gallery', label: 'Recuerdos', box: '💛', color: 'var(--color-lavender)' },
-  { id: 'song', label: 'Una canción', box: '🎵', color: 'var(--color-mint)' },
+  { id: 'letter', label: '', box: '💌', color: 'var(--color-rose)' },
+  { id: 'gallery', label: '', box: '🖼️', color: 'var(--color-lavender)' },
+  { id: 'song', label: '', box: '🎵', color: 'var(--color-mint)' },
 ]
 
 function GiftBox({ gift, index, opened, onOpen }) {
@@ -95,7 +95,7 @@ export default function GiftsScreen({ openedGifts, onGiftOpened, onDone }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          Elige uno 💛
+          Abre las sorpresas 💛
         </motion.p>
       </div>
 

@@ -1,20 +1,29 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Ambient from '../ui/Ambient.jsx'
-import PixelCharacter from '../ui/PixelCharacter.jsx'
+import { CHARACTERS } from '../../characters.js'
+import { AnimatedCharacter } from '../ui/CharacterSprite.jsx'
 
 /**
  * Pantalla 5 — Cierre.
  * "Disfruta tu cumpleaños" + corazones subiendo y el personaje
- * despidiéndose con la mano.
+ * despidiéndose. A los 5 segundos aparece el botón-mapa que
+ * lleva al pueblito interactivo.
  */
-export default function FinalScreen() {
+export default function FinalScreen({ onMap }) {
   const [wave, setWave] = useState(true)
+  const [showMap, setShowMap] = useState(false)
 
   // El personaje "saluda" alternando el brazo
   useEffect(() => {
     const id = setInterval(() => setWave((w) => !w), 450)
     return () => clearInterval(id)
+  }, [])
+
+  // El botón del mapa aparece a los 5 segundos
+  useEffect(() => {
+    const id = setTimeout(() => setShowMap(true), 5000)
+    return () => clearTimeout(id)
   }, [])
 
   return (
@@ -53,7 +62,7 @@ export default function FinalScreen() {
         }}
         className="relative z-10"
       >
-        <PixelCharacter waving={wave} size={84} />
+        <AnimatedCharacter character={CHARACTERS.ella} size={76} walking={false} waving={wave} />
         <motion.span
           className="absolute -top-6 -right-5 text-2xl"
           animate={{ scale: [0.8, 1.2, 0.8], rotate: [0, 12, 0] }}
@@ -71,6 +80,33 @@ export default function FinalScreen() {
       >
         Te amo, hoy y siempre ✨
       </motion.p>
+
+      {/* Botón-mapa hacia el pueblito (aparece a los 5s) */}
+      <AnimatePresence>
+        {showMap && (
+          <motion.button
+            onClick={onMap}
+            className="pixel-btn absolute bottom-10 bg-butter px-4 py-3 flex items-center gap-2 z-20"
+            initial={{ opacity: 0, y: 40, scale: 0.6 }}
+            animate={{ opacity: 1, y: 0, scale: [1, 1.06, 1] }}
+            transition={{
+              y: { type: 'spring', stiffness: 220, damping: 14 },
+              scale: { duration: 1.4, repeat: Infinity, delay: 0.5 },
+            }}
+            aria-label="Abrir el mapa del pueblito"
+          >
+            {/* Mapita pixel desplegado */}
+            <span className="relative w-9 h-7 block">
+              <span className="absolute inset-0 bg-paper border-2 border-wood-dark rounded-sm" />
+              <span className="absolute inset-y-0 left-1/3 w-0.5 bg-wood-light" />
+              <span className="absolute inset-y-0 left-2/3 w-0.5 bg-wood-light" />
+              <span className="absolute left-1 top-1 w-2 h-2 bg-mint-deep rounded-sm" />
+              <span className="absolute right-1 bottom-1 text-[9px] leading-none">📍</span>
+            </span>
+            <span className="font-title text-[9px] text-wood-dark">Ver el mapa</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </motion.div>
   )
 }

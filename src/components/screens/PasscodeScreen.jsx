@@ -13,7 +13,8 @@ import Photo from '../ui/Photo.jsx'
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫']
 
 export default function PasscodeScreen({ onDone }) {
-  const password = String(CONFIG.password)
+  const passwords = Array.isArray(CONFIG.password) ? CONFIG.password.map(String) : [String(CONFIG.password)]
+  const passwordLength = passwords[0].length
   const [entered, setEntered] = useState('')
   const [shakes, setShakes] = useState(0) // key para re-disparar el shake
   const [wrong, setWrong] = useState(false)
@@ -25,13 +26,13 @@ export default function PasscodeScreen({ onDone }) {
       setEntered((e) => e.slice(0, -1))
       return
     }
-    if (key === '' || entered.length >= password.length) return
+    if (key === '' || entered.length >= passwordLength) return
 
     const next = entered + key
     setEntered(next)
 
-    if (next.length === password.length) {
-      if (next === password) {
+    if (next.length === passwordLength) {
+      if (passwords.includes(next)) {
         setSuccess(true)
         setTimeout(onDone, 1400) // deja ver el destello antes de pasar
       } else {
@@ -59,12 +60,12 @@ export default function PasscodeScreen({ onDone }) {
       <Ambient heartCount={5} />
 
       {/* Fotos decorativas inclinadas de fondo */}
-      <div className="absolute top-6 left-3 rotate-[-8deg] pixel-box p-1.5 opacity-90">
+      {/* <div className="absolute top-6 left-3 rotate-[-8deg] pixel-box p-1.5 opacity-90">
         <Photo src={CONFIG.passcodePhotos[0]} className="w-20 h-20 rounded" />
       </div>
       <div className="absolute top-10 right-3 rotate-[7deg] pixel-box p-1.5 opacity-90">
         <Photo src={CONFIG.passcodePhotos[1]} className="w-20 h-20 rounded" />
-      </div>
+      </div> */}
 
       <h2
         className="font-title text-white pixel-outline text-center mt-16"
@@ -80,7 +81,7 @@ export default function PasscodeScreen({ onDone }) {
         animate={shakes > 0 ? { x: [0, -12, 12, -9, 9, -4, 4, 0] } : {}}
         transition={{ duration: 0.45 }}
       >
-        {Array.from({ length: password.length }, (_, i) => (
+        {Array.from({ length: passwordLength }, (_, i) => (
           <div
             key={i}
             className="w-4 h-4 rounded-full border-2 transition-colors duration-150"

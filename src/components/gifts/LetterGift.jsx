@@ -10,9 +10,11 @@ import CloseButton from '../ui/CloseButton.jsx'
  * escribe con efecto máquina de escribir.
  */
 
-// Hook simple de typewriter
-function useTypewriter(text, active, speed = 40) {
+// Hook simple de typewriter (en cartas largas escribe de a 2 letras
+// por tick para que no tarde una eternidad en completarse)
+function useTypewriter(text, active, speed = 30) {
   const [count, setCount] = useState(0)
+  const step = text.length > 600 ? 2 : 1
   useEffect(() => {
     if (!active) return
     setCount(0)
@@ -22,11 +24,11 @@ function useTypewriter(text, active, speed = 40) {
           clearInterval(id)
           return c
         }
-        return c + 1
+        return Math.min(text.length, c + step)
       })
     }, speed)
     return () => clearInterval(id)
-  }, [text, active, speed])
+  }, [text, active, speed, step])
   return { shown: text.slice(0, count), done: count >= text.length }
 }
 
@@ -73,19 +75,19 @@ export default function LetterGift({ onClose }) {
                 onClick={() => setExpanded(true)}
                 className="absolute top-2 right-2 font-title text-[8px] bg-butter border-2 border-wood-dark rounded px-2 py-1.5 text-wood-dark animate-soft-pulse"
               >
-                {CONFIG.letter.date} ✦
+                {/* {CONFIG.letter.date} ✦ */} Abrir
               </button>
               <p className="font-pixel text-lg text-ink text-center mt-8">
                 Una carta para ti 💌
               </p>
               <p className="font-pixel text-xs text-ink/50 text-center mt-2">
-                (toca la fecha)
+                (10-07-2026)
               </p>
             </motion.div>
 
             {/* Cuerpo del sobre (delante de la carta) */}
             <div className="absolute inset-x-0 bottom-0 h-32 z-10 rounded-b-lg border-4 border-wood-dark bg-rose overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center text-3xl">💛</div>
+              <div className="absolute inset-0 flex items-center justify-center text-3xl"> ❤️ </div>
               {/* pliegues del sobre */}
               <div className="absolute inset-0" style={{
                 background:
@@ -120,7 +122,8 @@ export default function LetterGift({ onClose }) {
             <div className="flex items-start justify-between mb-3">
               <span className="text-2xl">💌</span>
               <span className="font-title text-[8px] bg-butter border-2 border-wood-dark rounded px-2 py-1.5 text-wood-dark">
-                {CONFIG.letter.date}
+                {/* {CONFIG.letter.date} */}
+                10-07-2026
               </span>
             </div>
             <div className="nice-scroll overflow-y-auto pr-1">
@@ -136,7 +139,7 @@ export default function LetterGift({ onClose }) {
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 12 }}
               >
-                💗
+                
               </motion.p>
             )}
           </motion.div>

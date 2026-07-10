@@ -5,12 +5,13 @@ import Photo from '../ui/Photo.jsx'
 
 /**
  * Pantalla 1 — Bienvenida.
- * Pantalla de inicio de "videojuego": foto centrada, título con letras
- * que rebotan al aparecer y toda la pantalla clickeable.
  */
 
-const TITLE_LINE_1 = 'Feliz'
-const TITLE_LINE_2 = 'Cumpleaños'
+const TITLE_LINE_1 = 'Un'
+const TITLE_LINE_2 = 'detalle'
+const TITLE_LINE_3 = 'con'
+const TITLE_LINE_4 = 'mucho'
+const TITLE_LINE_5 = 'amor ❤️'
 
 // Cada letra entra con rebote, en cascada
 const letterAnim = (i) => ({
@@ -31,7 +32,7 @@ function BouncyTitle() {
       className="font-title text-butter pixel-outline text-center leading-loose"
       style={{ fontSize: 'clamp(1.4rem, 7vw, 2.6rem)' }}
     >
-      {[TITLE_LINE_1, TITLE_LINE_2].map((line, li) => (
+      {[TITLE_LINE_1, TITLE_LINE_2, TITLE_LINE_3, TITLE_LINE_4, TITLE_LINE_5].map((line, li) => (
         <span key={li} className="block">
           {line.split('').map((ch) => (
             <motion.span key={i} className="inline-block" {...letterAnim(i++)}>
@@ -61,7 +62,6 @@ export default function WelcomeScreen({ onDone }) {
     >
       <Ambient heartCount={10} />
 
-      {/* Brillo detrás del título */}
       <motion.div
         className="absolute w-72 h-72 rounded-full bg-butter/50 blur-3xl"
         animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -70,7 +70,6 @@ export default function WelcomeScreen({ onDone }) {
 
       <BouncyTitle />
 
-      {/* Foto nuestra en marco de madera */}
       <motion.div
         className="pixel-box p-2 rotate-[-2deg]"
         initial={{ scale: 0, rotate: -20 }}

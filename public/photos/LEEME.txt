@@ -9,5 +9,15 @@ Poné acá tus fotos con estos nombres (o cambiá los nombres en src/content.js)
   nosotros-7.jpg        → Galería
   portada-cancion.jpg   → Regalo de la canción
 
+Fotos del pueblito interactivo (una por lugar):
+
+  lugar-casa.jpg
+  lugar-floristeria.jpg
+  lugar-restaurante.jpg
+  lugar-pasteleria.jpg
+  lugar-cafeteria.jpg
+  lugar-parque.jpg
+
 Consejo: exportalas en ~1000px de lado y en JPG para que carguen rápido.
 Mientras falte una foto, la app muestra un placeholder con un corazón.
+ 
