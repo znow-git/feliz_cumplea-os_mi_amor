@@ -1,0 +1,13 @@
+Poné acá tus fotos con estos nombres (o cambiá los nombres en src/content.js):
+
+  nosotros-1.jpg        → Pantalla de bienvenida
+  nosotros-2.jpg        → Pantalla de contraseña (decorativa)
+  nosotros-3.jpg        → Pantalla de contraseña (decorativa)
+  nosotros-4.jpg        → Galería
+  nosotros-5.jpg        → Galería
+  nosotros-6.jpg        → Galería
+  nosotros-7.jpg        → Galería
+  portada-cancion.jpg   → Regalo de la canción
+
+Consejo: exportalas en ~1000px de lado y en JPG para que carguen rápido.
+Mientras falte una foto, la app muestra un placeholder con un corazón.

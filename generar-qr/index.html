@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de QR 💗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 32px 16px;
+        box-sizing: border-box;
+        font-family: "Pixelify Sans", sans-serif;
+        background: linear-gradient(180deg, #cdb4f6, #ffd9e8);
+        color: #4a3054;
+      }
+      h1 { font-family: "Press Start 2P", monospace; font-size: 14px; text-align: center; }
+      .panel {
+        background: #fffdf5;
+        border: 4px solid #6b4423;
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 420px;
+        box-sizing: border-box;
+        box-shadow: 0 6px 0 rgba(107, 68, 35, 0.35);
+      }
+      input {
+        font-family: inherit;
+        font-size: 16px;
+        padding: 10px;
+        border: 3px solid #6b4423;
+        border-radius: 8px;
+      }
+      button {
+        font-family: "Press Start 2P", monospace;
+        font-size: 10px;
+        padding: 14px;
+        border: 4px solid #6b4423;
+        border-radius: 10px;
+        background: #f4b942;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 5px 0 #6b4423;
+      }
+      button:active { transform: translateY(4px); box-shadow: 0 1px 0 #6b4423; }
+      #resultado { display: flex; justify-content: center; }
+      #resultado canvas { max-width: 100%; height: auto; border-radius: 12px; }
+      .nota { font-size: 14px; opacity: 0.8; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1>QR de la sorpresa 💗</h1>
+    <div class="panel">
+      <label for="url">URL pública del sitio (después de desplegar):</label>
+      <input id="url" type="url" placeholder="https://tu-sitio.vercel.app" />
+      <button id="generar">Generar QR</button>
+      <button id="descargar" style="display: none; background: #5fbd8b">Descargar PNG</button>
+      <div id="resultado"></div>
+      <p class="nota">
+        QR cuadrado con corrección de errores nivel H, puntos redondeados
+        pastel y marco de corazones alrededor (los módulos no se deforman,
+        así escanea bien). Probalo desde otro celular antes de compartirlo.
+      </p>
+    </div>
+    <script type="module" src="/src/qr.js"></script>
+  </body>
+</html>
