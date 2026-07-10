@@ -24,6 +24,14 @@ referenciados (ver `public/photos/LEEME.txt`), o usá los nombres que
 quieras y actualizá las rutas en `src/content.js`.
 Mientras falte una foto la app muestra un placeholder — nada se rompe.
 
+## 1.5 Agregar música de fondo (opcional)
+
+Poné un MP3 en `public/music/fondo.mp3` (ver `public/music/LEEME.txt`)
+y suena en loop durante toda la experiencia, con un botón de silenciar
+fijo abajo a la izquierda (🎵 / 🔇). Por las políticas de los navegadores,
+arranca recién con el primer toque en la pantalla — no antes. Si no
+ponés ningún archivo, la app funciona igual, solo sin sonido.
+
 ## 2. Editar el contenido
 
 **Todo** el contenido editable vive en un solo archivo: [`src/content.js`](src/content.js)
@@ -37,6 +45,7 @@ Mientras falte una foto la app muestra un placeholder — nada se rompe.
 - `song.link`, `song.title`, `song.image` — la canción dedicada
 - `town.places` — los lugares del pueblito interactivo (nombre, foto y
   texto de cada recuerdo; podés agregar o quitar lugares)
+- `music.src` y `music.volume` — la música de fondo (ver sección 1.5)
 
 La **apariencia de los personajes del pueblo** (ella, vos y su familia)
 se edita en [`src/characters.js`](src/characters.js): piel, color y
@@ -71,10 +80,11 @@ src/
     ui/                 ← ambiente animado, personaje pixel, transiciones
 generar-qr/             ← utilidad para el QR estilizado
 public/photos/          ← tus fotos
+public/music/           ← tu música de fondo (fondo.mp3)
 ```
 
 Notas:
 - El progreso (pantalla actual y regalos abiertos) se guarda en
   `localStorage`; recargar no pierde el avance. `?reset` lo borra.
-- No incluye música de fondo; si querés agregarla después, Howler.js +
-  un botón de mute es el camino sugerido.
+- La preferencia de silenciar la música también se recuerda en
+  `localStorage`.

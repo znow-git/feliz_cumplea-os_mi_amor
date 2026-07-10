@@ -71,8 +71,16 @@ Feliz cumpleaños mi amor. Te amo hoy, mañana y siempre ❤️`,
   song: {
     image: "/photos/portada-cancion.png",
     link: "https://open.spotify.com/intl-es/track/05xgON7xWm3yN1yarMHdBv?si=59cfb4aad0174cf8", // TODO: link real de la canción (Spotify/YouTube)
-    
+
     // title: "Así suena lo que siento por ti",
+  },
+
+  // ---------- Música de fondo (suena durante toda la experiencia) ----------
+  // Poné tu archivo en /public/music/ y escribí el nombre acá.
+  // Formato recomendado: mp3, ~2-4 min, que haga loop sin corte brusco.
+  music: {
+    src: "/music/fondo.mp3", // TODO: agregar el archivo de música
+    volume: 0.35,
   },
 
   // ---------- Pueblito interactivo (aparece después del cierre) ----------

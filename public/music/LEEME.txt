@@ -1,0 +1,15 @@
+Poné acá tu archivo de música de fondo con el nombre:
+
+  fondo.mp3
+
+(o cambiá el nombre en src/content.js, en music.src)
+
+Recomendaciones:
+- Formato MP3, entre 2 y 4 minutos.
+- Que el inicio y el final se escuchen parecidos, para que el loop
+  (se repite en bucle) no se note un corte brusco.
+- Volumen bajo/instrumental funciona mejor de fondo; el volumen
+  general también se ajusta en content.js (music.volume, 0 a 1).
+
+Mientras no pongas el archivo, la app funciona igual — simplemente
+no habrá sonido y el botón de música quedará en silencio (🔇).

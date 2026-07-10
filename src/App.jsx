@@ -7,6 +7,7 @@ import GiftsScreen from './components/screens/GiftsScreen.jsx'
 import FinalScreen from './components/screens/FinalScreen.jsx'
 import TownScreen from './components/screens/TownScreen.jsx'
 import WalkTransition from './components/ui/WalkTransition.jsx'
+import MusicPlayer from './components/ui/MusicPlayer.jsx'
 
 // Orden de las pantallas de la experiencia
 const SCREENS = ['welcome', 'passcode', 'cake', 'gifts', 'final', 'town']
@@ -93,6 +94,9 @@ export default function App() {
 
       {/* Cortina + personaje caminando entre pantallas */}
       <WalkTransition active={walking} />
+
+      {/* Música de fondo + botón de silenciar (persiste en toda la app) */}
+      <MusicPlayer />
     </div>
   )
 }
